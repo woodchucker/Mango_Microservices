@@ -109,11 +109,18 @@ namespace Mango.Web.Service
                         var apiResponseDto = JsonConvert.DeserializeObject<ResponseDto>(apiContent);
                         return apiResponseDto;
                 }
-            }catch (Exception ex)
+            }
+            catch (Exception ex)
             {
+                var detailedMessage = $"Request failed for URL: {requestDto.Url}{Environment.NewLine}" +
+                                      $"Method: {requestDto.ApiType}{Environment.NewLine}" +
+                                      $"Exception: {ex}";
+
+                Console.WriteLine(detailedMessage);
+
                 var dto = new ResponseDto
                 {
-                    Message = ex.Message.ToString(),
+                    Message = detailedMessage,
                     IsSuccess = false
                 };
                 return dto;
